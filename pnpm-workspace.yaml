@@ -32,4 +32,7 @@ minimumReleaseAgeExclude:
   - expo-sqlite@57.0.3
   - expo-symbols@57.0.3
   - expo-updates-interface@57.0.2
+overrides:
+  "js-yaml@>=3.0.0 <3.15.2": 3.15.2
+  "ws@>=7.0.0 <7.5.14": 7.5.15
 nodeLinker: hoisted
