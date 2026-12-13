@@ -1,0 +1,9 @@
+diff --git a/index.js b/index.js
+--- a/index.js
++++ b/index.js
+@@ -3,4 +3,3 @@
+ const path = require('path');
+-const { promisify } = require('util');
+-const glob = promisify(require('glob'));
++const { glob } = require('glob');
+ const minimatch = require('minimatch');

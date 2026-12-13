@@ -46,7 +46,8 @@
     "test:watch": "jest --watch",
     "validate:data": "node scripts/validate-catalog.mjs",
     "generate:data": "node scripts/generate-catalog.mjs",
-    "check": "pnpm validate:data && pnpm typecheck && pnpm lint && pnpm test"
+    "test:dependency-compat": "node --test scripts/check-dependency-compat.mjs",
+    "check": "pnpm validate:data && pnpm typecheck && pnpm lint && pnpm test && pnpm test:dependency-compat"
   },
   "private": true,
   "packageManager": "pnpm@11.13.0",
