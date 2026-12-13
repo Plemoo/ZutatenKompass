@@ -33,3 +33,13 @@ minimumReleaseAgeExclude:
   - expo-symbols@57.0.3
   - expo-updates-interface@57.0.2
 nodeLinker: hoisted
+# Remove each pin and its consumer patches together when upstream supports the fixed API.
+overrides:
+  "decode-uri-component@0.2": 0.5.1
+  "glob@7": 14.0.9
+  "minimatch@10": 11.0.12
+patchedDependencies:
+  "query-string@7.1.3": patches/query-string@7.1.3.patch
+  "test-exclude@6.0.0": patches/test-exclude@6.0.0.patch
+  "jest-runtime@29.7.0": patches/jest-runtime@29.7.0.patch
+  "@jest/reporters@29.7.0": patches/jest-reporters@29.7.0.patch
