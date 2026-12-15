@@ -2,7 +2,7 @@
   "expo": {
     "name": "Zutaten Kompass",
     "slug": "zutatenkompass",
-    "version": "1.0.3",
+    "version": "1.0.5",
     "orientation": "portrait",
     "scheme": "zutatenkompass",
     "icon": "./assets/icon.png",
