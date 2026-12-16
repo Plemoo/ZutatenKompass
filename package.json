@@ -50,7 +50,7 @@
     "check": "pnpm validate:data && pnpm typecheck && pnpm lint && pnpm test && pnpm test:dependency-compat"
   },
   "private": true,
-  "packageManager": "pnpm@11.13.0",
+  "packageManager": "pnpm@11.28.13",
   "engines": {
     "node": ">=22.13"
   },
