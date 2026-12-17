@@ -148,7 +148,6 @@ export async function promote(request, release, mode) {
     ),
     "Produktion enthält einen offenen, gleichen oder neueren Release.",
   );
-  console.log(mode, packageName, release.name, release.releaseNotes);
   if (mode === "preview") return;
 
   // Recheck the tracks inside the edit to guard against concurrent changes.
@@ -193,10 +192,15 @@ export async function promote(request, release, mode) {
   const updated = await request("GET", "/tracks/production/releases");
   const submitted = updated.releases?.find((r) => hasCode(r, code));
   check(
-    submitted,
+    [
+      published,
+      "RELEASE_LIFECYCLE_STATE_IN_REVIEW",
+      "RELEASE_LIFECYCLE_STATE_APPROVED_NOT_PUBLISHED",
+      "RELEASE_LIFECYCLE_STATE_QUEUED",
+    ].includes(submitted?.releaseLifecycleState),
     "Commit gesendet, aber noch nicht bestätigt. Vor erneutem Start Play Console prüfen.",
   );
-  console.log("Google Play production:", code, submitted.releaseLifecycleState);
+  return submitted.releaseLifecycleState;
 }
 
 async function main() {
@@ -235,7 +239,10 @@ async function main() {
     keyId && androidAppCredentials.length === 1,
     "Google Play Submit-Zuordnung prüfen.",
   );
-  await promote(await playClient(keyId), release, mode);
+  console.log(mode, packageName, release.name, release.releaseNotes);
+  const status = await promote(await playClient(keyId), release, mode);
+  if (status) console.log("Google Play production:", code, status);
+  else console.log("Vorschau bestanden. Keine Änderung an Google Play.");
 }
 
 if (

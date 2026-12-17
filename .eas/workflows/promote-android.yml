@@ -1,4 +1,5 @@
 name: Google Play – Android-Produktion
+run_name: Google Play – ${{ inputs.mode }} (VersionCode ${{ inputs.version_code }})
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +24,7 @@ concurrency:
 
 jobs:
   promote:
-    name: Google Play – ${{ inputs.mode }} (${{ inputs.version_code }})
+    name: Android-Bundle und Produktionsstatus prüfen
     environment: production
     env:
       PLAY_VERSION_CODE: ${{ inputs.version_code }}

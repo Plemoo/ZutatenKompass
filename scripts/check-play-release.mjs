@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { candidate, promote, releaseNotes } from "./promote-android.mjs";
 
 const build = {
@@ -19,6 +19,15 @@ const notes = JSON.parse(
   readFileSync("release-notes/android/1.0.6.json", "utf8"),
 );
 const release = candidate([build], "5", notes);
+
+test("validate all versioned release notes in the repository", () => {
+  for (const file of readdirSync("release-notes/android")) {
+    assert.match(file, /^\d+\.\d+\.\d+\.json$/);
+    releaseNotes(
+      JSON.parse(readFileSync(`release-notes/android/${file}`, "utf8")),
+    );
+  }
+});
 
 test("bind the two notes to one successful internal submission", () => {
   assert.deepEqual(release.versionCodes, ["5"]);
@@ -63,6 +72,8 @@ function fixture({
   status = "completed",
   fail,
   pending = false,
+  afterCommit,
+  editCode = internal,
 } = {}) {
   const calls = [];
   const summary = (code) => ({
@@ -76,6 +87,7 @@ function fixture({
       case "/tracks/internal/releases":
         return { releases: [summary(internal)] };
       case "/tracks/production/releases":
+        if (production === "5" && afterCommit) return afterCommit;
         return {
           releases: [
             pending
@@ -91,7 +103,7 @@ function fixture({
       case "/edits/e/tracks/internal":
         return {
           track: "internal",
-          releases: [{ versionCodes: [internal], status: "completed" }],
+          releases: [{ versionCodes: [editCode], status: "completed" }],
         };
       case "/edits/e/tracks/production":
         if (method === "PUT") {
@@ -143,6 +155,7 @@ test("promote exactly the existing bundle, validate before commit, verify by rea
 test("block stale, duplicate, downgrade, pending or partially rolled out releases", async () => {
   for (const options of [
     { internal: "6" },
+    { editCode: "6" },
     { production: "5" },
     { production: "7" },
     { pending: true },
@@ -163,4 +176,23 @@ test("discard failed validation without committing", async () => {
   await assert.rejects(promote(request, release, "publish"), /fixture failure/);
   assert.equal(calls.at(-1), "DELETE /edits/e");
   assert.ok(!calls.some((call) => call.includes(":commit")));
+});
+
+test("never retry a commit or claim success for an unconfirmed release", async () => {
+  for (const afterCommit of [
+    {},
+    {
+      releases: [
+        {
+          activeArtifacts: [{ versionCode: 5 }],
+          releaseLifecycleState: "RELEASE_LIFECYCLE_STATE_DRAFT",
+        },
+      ],
+    },
+  ]) {
+    const { request, calls } = fixture({ afterCommit });
+    await assert.rejects(promote(request, release, "publish"), /Play Console/);
+    assert.equal(calls.filter((call) => call.includes(":commit")).length, 1);
+    assert.ok(!calls.includes("DELETE /edits/e"));
+  }
 });
