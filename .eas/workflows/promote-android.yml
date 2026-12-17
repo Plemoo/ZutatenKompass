@@ -1,0 +1,35 @@
+name: Google Play – Android-Produktion
+run_name: Google Play – ${{ inputs.mode }} (VersionCode ${{ inputs.version_code }})
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        type: string
+        required: true
+        description: Getesteter Android-VersionCode aus dem internen Track
+      mode:
+        type: choice
+        description: preview prüft nur. publish reicht für alle Produktionsnutzer ein.
+        options: [preview, publish]
+        default: preview
+        required: true
+
+permissions:
+  account:
+    role: release_manager
+
+concurrency:
+  group: google-play-production
+  cancel_in_progress: false
+
+jobs:
+  promote:
+    name: Android-Bundle und Produktionsstatus prüfen
+    environment: production
+    env:
+      PLAY_VERSION_CODE: ${{ inputs.version_code }}
+      PLAY_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: eas/checkout
+      - name: Internes Bundle und Versionshinweise prüfen und gewählten Modus ausführen
+        run: node scripts/promote-android.mjs

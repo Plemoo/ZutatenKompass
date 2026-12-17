@@ -47,7 +47,8 @@
     "validate:data": "node scripts/validate-catalog.mjs",
     "generate:data": "node scripts/generate-catalog.mjs",
     "test:dependency-compat": "node --test scripts/check-dependency-compat.mjs",
-    "check": "pnpm validate:data && pnpm typecheck && pnpm lint && pnpm test && pnpm test:dependency-compat"
+    "test:play-release": "node --test scripts/check-play-release.mjs",
+    "check": "pnpm validate:data && pnpm typecheck && pnpm lint && pnpm test && pnpm test:dependency-compat && pnpm test:play-release"
   },
   "private": true,
   "packageManager": "pnpm@11.28.13",
