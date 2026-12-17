@@ -57,6 +57,12 @@ pnpm lint
 pnpm test
 ```
 
+## Android veröffentlichen
+
+Ein `v*`-Tag startet weiterhin nur den internen Test. Für die Produktion gibt es
+[einen manuell gestarteten EAS-Workflow](docs/PLAY_RELEASE.md), der das getestete
+Bundle samt deutschen und englischen Versionshinweisen übernimmt.
+
 ## Orientierung
 
 - [Backlog](BACKLOG.md) – priorisierte Epics, Stories, Akzeptanzkriterien und Abhängigkeiten
