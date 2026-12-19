@@ -7,9 +7,9 @@ Rezepte aus einem vollständig mitgelieferten Katalog.
 
 ## Produktumfang V1
 
-- 100 eigenständige Grundrezepte mit 1.290 vollständig kochbaren Varianten, jeweils auf Deutsch und Englisch
+- 200 Grundrezepte mit insgesamt 1.870 Katalogeinträgen, jeweils auf Deutsch und Englisch
 - pro Grundrezept höchstens eine Suchkarte; passende Zutatenvarianten werden im Rezept gebündelt
-- 90 eigenständige Mittagsgerichte: je 30 für Topf, Pfanne und Backofen
+- 100 neue Einzelgerichte ohne Varianten in der [Weltküche](docs/WORLD_KITCHEN.md), zusätzlich zu den bisherigen Rezepten
 - lokale Suche ohne Backend und ohne Internetpflicht
 - UND-Verknüpfung der gewünschten Zutaten; unerwünschte Zutaten werden ausgeschlossen
 - generische Zutatenbegriffe, Synonyme und Tippfehlervorschläge
