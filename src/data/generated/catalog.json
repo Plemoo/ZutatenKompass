@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "ingredients": [
     {
       "id": "grain",
@@ -1569,6 +1569,143 @@
       "name": { "de": "Rote Linsen", "en": "red lentils" },
       "aliases": { "de": [], "en": [] },
       "parentId": "lentil",
+      "isPantryStaple": false
+    },
+    {
+      "id": "masa-harina",
+      "name": { "de": "Masa Harina", "en": "masa harina" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "corn",
+      "isPantryStaple": false
+    },
+    {
+      "id": "corn-husk",
+      "name": { "de": "Getrocknete Maishülle", "en": "dried corn husk" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "corn",
+      "isPantryStaple": false
+    },
+    {
+      "id": "guajillo",
+      "name": {
+        "de": "Getrocknete Guajillo-Chili",
+        "en": "dried guajillo chilli"
+      },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "chili",
+      "isPantryStaple": false
+    },
+    {
+      "id": "whole-chicken",
+      "name": { "de": "Ganzes Hähnchen", "en": "whole chicken" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "chicken",
+      "isPantryStaple": false
+    },
+    {
+      "id": "sticky-rice",
+      "name": { "de": "Klebreis", "en": "glutinous rice" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "rice",
+      "isPantryStaple": false
+    },
+    {
+      "id": "jasmine",
+      "name": { "de": "Jasminreis", "en": "jasmine rice" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "rice",
+      "isPantryStaple": false
+    },
+    {
+      "id": "tea-leaves",
+      "name": {
+        "de": "Fermentierte Teeblätter (Lahpet)",
+        "en": "fermented tea leaves"
+      },
+      "aliases": { "de": [], "en": [] },
+      "isPantryStaple": false
+    },
+    {
+      "id": "urad",
+      "name": { "de": "Geschälte Urdbohnen", "en": "split skinned black gram" },
+      "aliases": { "de": ["Urad Dal"], "en": [] },
+      "parentId": "legume",
+      "isPantryStaple": false
+    },
+    {
+      "id": "tamarind",
+      "name": { "de": "Tamarindenpaste", "en": "tamarind paste" },
+      "aliases": { "de": [], "en": [] },
+      "isPantryStaple": false
+    },
+    {
+      "id": "acorn-starch",
+      "name": {
+        "de": "Eichelstärke für Dotorimuk",
+        "en": "food-grade acorn starch"
+      },
+      "aliases": { "de": [], "en": [] },
+      "isPantryStaple": false
+    },
+    {
+      "id": "gochugaru",
+      "name": { "de": "Gochugaru", "en": "Korean chilli flakes" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "chili",
+      "isPantryStaple": false
+    },
+    {
+      "id": "msemen",
+      "name": { "de": "Msemen-Fladenbrot", "en": "msemen flatbread" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "bread",
+      "isPantryStaple": false
+    },
+    {
+      "id": "fenugreek",
+      "name": { "de": "Bockshornkleesamen", "en": "fenugreek seeds" },
+      "aliases": { "de": [], "en": [] },
+      "isPantryStaple": false
+    },
+    {
+      "id": "okra",
+      "name": { "de": "Okraschoten", "en": "okra" },
+      "aliases": { "de": ["Okra"], "en": [] },
+      "parentId": "vegetable",
+      "isPantryStaple": false
+    },
+    {
+      "id": "smoked-sausage",
+      "name": {
+        "de": "Geräucherte Schweinswurst",
+        "en": "smoked pork sausage"
+      },
+      "aliases": { "de": ["Räucherwurst"], "en": [] },
+      "parentId": "pork",
+      "isPantryStaple": false
+    },
+    {
+      "id": "wild-betel",
+      "name": {
+        "de": "Wilde Betelblätter (Lá Lốt)",
+        "en": "wild betel leaves"
+      },
+      "aliases": { "de": ["Lá Lốt"], "en": [] },
+      "parentId": "vegetable",
+      "isPantryStaple": false
+    },
+    {
+      "id": "shallot",
+      "name": { "de": "Schalotte", "en": "shallot" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "onion",
+      "isPantryStaple": false
+    },
+    {
+      "id": "oyster-sauce",
+      "name": { "de": "Austernsauce", "en": "oyster sauce" },
+      "aliases": { "de": [], "en": [] },
+      "parentId": "seafood",
       "isPantryStaple": false
     }
   ],
@@ -211619,6 +211756,912 @@
       "baseRecipeId": "world-lemon-rice",
       "visualKind": "pot",
       "techniqueSignature": "crisp-pulse-temper"
+    },
+    {
+      "id": "world-tamales",
+      "title": {
+        "de": "Puten-Tamales mit Guajillo-Chili",
+        "en": "Guajillo Turkey Tamales"
+      },
+      "servings": 4,
+      "prepMinutes": 50,
+      "cookMinutes": 105,
+      "totalMinutes": 155,
+      "difficulty": "hard",
+      "ingredients": [
+        {
+          "ingredientId": "turkey-breast",
+          "amount": 450,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "corn-husk",
+          "amount": 16,
+          "unit": { "de": "Stück", "en": "pieces" }
+        },
+        {
+          "ingredientId": "masa-harina",
+          "amount": 350,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "guajillo",
+          "amount": 3,
+          "unit": { "de": "Stück", "en": "pieces" }
+        },
+        {
+          "ingredientId": "onion",
+          "amount": 1,
+          "unit": { "de": "Stück", "en": "piece" }
+        },
+        {
+          "ingredientId": "garlic",
+          "amount": 3,
+          "unit": { "de": "Zehen", "en": "cloves" }
+        },
+        {
+          "ingredientId": "butter",
+          "amount": 120,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "vegetable-broth",
+          "amount": 650,
+          "unit": { "de": "ml", "en": "ml" }
+        },
+        {
+          "ingredientId": "baking-powder",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "salt",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Maishüllen 30 Minuten in warmem Wasser einweichen. Chilis entkernen, in 250 ml Brühe mit Zwiebel und Knoblauch 10 Minuten weich kochen und pürieren.",
+          "en": "Soak husks in warm water for 30 minutes. Seed chillies, simmer with onion and garlic in 250 ml of broth for 10 minutes and blend."
+        },
+        {
+          "de": "Pute in dünne Streifen schneiden und im Chilisud etwa 18 Minuten garen. Mit zwei Gabeln zerpflücken und den Sud dick einkochen. Vollständig durchgaren: An der dicksten Stelle mindestens 70 °C für 2 Minuten halten und mit einem Thermometer prüfen.",
+          "en": "Slice turkey thinly and simmer in the chilli sauce for about 18 minutes. Shred with two forks and reduce the sauce to a thick coating. Cook through: check with a thermometer that the thickest part stays at or above 70°C for 2 minutes."
+        },
+        {
+          "de": "Butter schaumig schlagen. Masa Harina, Salz, Backpulver und übrige lauwarme Brühe nach und nach einarbeiten. 15 Minuten quellen lassen.",
+          "en": "Beat butter until fluffy. Gradually mix in masa harina, salt, baking powder and the remaining lukewarm broth. Rest for 15 minutes."
+        },
+        {
+          "de": "Teig auf zwölf breite Hüllen streichen, Pute mittig verteilen. Seiten und Boden einschlagen. Mit übrigen Hüllen abdecken und aufrecht 75 Minuten dämpfen, bis der Teig sich löst. Hüllen entfernen.",
+          "en": "Spread dough on twelve wide husks, add turkey down the middle and fold sides and base over it. Stand upright, cover with extra husks and steam for 75 minutes until the dough releases. Discard husks."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-omnivore",
+        "cuisine-mexican",
+        "time-over-45",
+        "difficulty-hard",
+        "method-pot"
+      ],
+      "baseRecipeId": "world-tamales",
+      "visualKind": "pot",
+      "techniqueSignature": "whip-wrap-steam"
+    },
+    {
+      "id": "world-shkmeruli",
+      "title": {
+        "de": "Schkmeruli – georgisches Hähnchen in Knoblauchmilch",
+        "en": "Shkmeruli – Georgian Chicken in Garlic Milk"
+      },
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 55,
+      "totalMinutes": 75,
+      "difficulty": "medium",
+      "ingredients": [
+        {
+          "ingredientId": "whole-chicken",
+          "amount": 1400,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "milk",
+          "amount": 450,
+          "unit": { "de": "ml", "en": "ml" }
+        },
+        {
+          "ingredientId": "garlic",
+          "amount": 10,
+          "unit": { "de": "Zehen", "en": "cloves" }
+        },
+        {
+          "ingredientId": "butter",
+          "amount": 40,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "neutral-oil",
+          "amount": 1,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "salt",
+          "amount": 2,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "black-pepper",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Backofen auf 190 °C vorheizen. Hähnchen am Rückgrat entlang aufschneiden, flach drücken, trocken tupfen, salzen und pfeffern.",
+          "en": "Preheat the oven to 190°C. Split the chicken along the backbone, press flat, pat dry and season with salt and pepper."
+        },
+        {
+          "de": "Mit der Haut nach unten in eine geölte ofenfeste Pfanne legen. Mit einem schweren Topf beschweren und 12 Minuten bräunen. Gewicht entfernen, wenden und im Ofen etwa 35 Minuten fertig braten. Vollständig durchgaren: An der dicksten Stelle mindestens 70 °C für 2 Minuten halten und mit einem Thermometer prüfen.",
+          "en": "Place skin side down in an oiled ovenproof skillet. Weigh down with a heavy pot and brown for 12 minutes. Remove the weight, turn and roast in the oven for about 35 minutes. Cook through: check with a thermometer that the thickest part stays at or above 70°C for 2 minutes."
+        },
+        {
+          "de": "Huhn auf einem sauberen Brett zerteilen. Knoblauch zerdrücken und in Butter im Bratensatz kurz anschwitzen. Milch zugießen, aufkochen und die Stücke darin 5 Minuten sanft ziehen lassen.",
+          "en": "Joint the chicken on a clean board. Crush garlic and soften briefly in butter and pan juices. Add milk, bring to a boil and gently simmer the pieces in it for 5 minutes."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-omnivore",
+        "cuisine-european",
+        "time-over-45",
+        "difficulty-medium",
+        "method-pan"
+      ],
+      "baseRecipeId": "world-shkmeruli",
+      "visualKind": "pan",
+      "techniqueSignature": "press-roast-milk"
+    },
+    {
+      "id": "world-fen-zheng-niu-rou",
+      "title": {
+        "de": "Sichuan-Rind im Mantel aus geröstetem Reis",
+        "en": "Sichuan Steamed Beef with Toasted Rice"
+      },
+      "servings": 4,
+      "prepMinutes": 30,
+      "cookMinutes": 65,
+      "totalMinutes": 95,
+      "difficulty": "medium",
+      "ingredients": [
+        {
+          "ingredientId": "beef-chuck",
+          "amount": 600,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "jasmine",
+          "amount": 80,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "sticky-rice",
+          "amount": 40,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "sweet-potato",
+          "amount": 550,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "sichuan",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "amount": 3,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "douban",
+          "amount": 1,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "ginger",
+          "amount": 20,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "neutral-oil",
+          "amount": 2,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "scallion",
+          "amount": 3,
+          "unit": { "de": "Stück", "en": "pieces" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Beide Reissorten mit Sichuanpfeffer trocken goldgelb rösten. Abkühlen lassen und im Mixer zu grobem Grieß zerkleinern.",
+          "en": "Dry-toast both types of rice with Sichuan pepper until golden. Cool and pulse to the texture of coarse semolina."
+        },
+        {
+          "de": "Rind quer zur Faser sehr dünn schneiden. Mit Sojasauce, Bohnenpaste und geriebenem Ingwer mischen. Reisgrieß abwechselnd mit 120 ml Wasser einarbeiten und Öl untermischen.",
+          "en": "Slice beef very thinly across the grain. Mix with soy, bean paste and grated ginger. Alternate spoonfuls of ground rice and 120 ml water, then fold in oil."
+        },
+        {
+          "de": "Süßkartoffeln würfeln und in einen breiten Dämpfeinsatz geben. Fleisch locker darauf verteilen. Zugedeckt etwa 60 Minuten dämpfen, bis auch der Reis weich ist. Wasserstand prüfen und mit Frühlingszwiebelringen garnieren. Vollständig durchgaren: An der dicksten Stelle mindestens 70 °C für 2 Minuten halten und mit einem Thermometer prüfen.",
+          "en": "Dice sweet potatoes into a wide steamer. Spread beef loosely on top. Cover and steam for about 60 minutes until the rice softens. Check the water level and garnish with sliced spring onions. Cook through: check with a thermometer that the thickest part stays at or above 70°C for 2 minutes."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-omnivore",
+        "cuisine-east-asian",
+        "time-over-45",
+        "difficulty-medium",
+        "method-pot"
+      ],
+      "baseRecipeId": "world-fen-zheng-niu-rou",
+      "visualKind": "pot",
+      "techniqueSignature": "roast-grind-coat-steam"
+    },
+    {
+      "id": "world-raviolo",
+      "title": {
+        "de": "Raviolo mit Spinat, Ricotta und weichem Eigelbkern",
+        "en": "Spinach and Ricotta Raviolo with a Runny Yolk"
+      },
+      "servings": 4,
+      "prepMinutes": 55,
+      "cookMinutes": 15,
+      "totalMinutes": 70,
+      "difficulty": "hard",
+      "ingredients": [
+        {
+          "ingredientId": "flour",
+          "amount": 200,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "egg",
+          "amount": 2,
+          "unit": { "de": "Stück", "en": "pieces" }
+        },
+        {
+          "ingredientId": "yolk",
+          "amount": 4,
+          "unit": { "de": "Stück", "en": "pieces" }
+        },
+        {
+          "ingredientId": "ricotta",
+          "amount": 200,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "spinach",
+          "amount": 200,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "butter",
+          "amount": 60,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "sage",
+          "amount": 8,
+          "unit": { "de": "Blätter", "en": "leaves" }
+        },
+        {
+          "ingredientId": "salt",
+          "amount": 2,
+          "unit": { "de": "TL", "en": "tsp" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Mehl mit zwei Eiern und einer Prise Salz 8 Minuten kneten. Zugedeckt 25 Minuten ruhen lassen. Spinat dünsten, fest ausdrücken und fein gehackt mit Ricotta mit mikrobiellem Lab und etwas Salz mischen.",
+          "en": "Knead flour with two eggs and a pinch of salt for 8 minutes. Cover and rest for 25 minutes. Wilt spinach, squeeze dry, chop and mix with vegetarian ricotta and a little salt."
+        },
+        {
+          "de": "Teig hauchdünn ausrollen und acht Kreise von 14 cm ausstechen. Auf vier Kreise je einen Ring aus Ricotta spritzen. Je ein pasteurisiertes Eigelb in die Mitte gleiten lassen.",
+          "en": "Roll pasta very thin and cut eight 14 cm circles. Pipe a ricotta ring on four circles. Gently slide one pasteurised yolk into each centre."
+        },
+        {
+          "de": "Ränder anfeuchten, freie Kreise auflegen und luftdicht andrücken. In leicht siedendem Salzwasser 3–4 Minuten gar ziehen lassen. Für Risikogruppen auch das Eigelb vollständig durchgaren. Mit in Butter gebratenem Salbei servieren.",
+          "en": "Moisten edges, cover with remaining rounds and seal without air pockets. Simmer in salted water for 3–4 minutes. For vulnerable diners, cook until the yolk is fully set too. Serve with sage fried in butter."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-vegetarian",
+        "cuisine-mediterranean",
+        "time-over-45",
+        "difficulty-hard",
+        "method-pot"
+      ],
+      "baseRecipeId": "world-raviolo",
+      "visualKind": "pot",
+      "techniqueSignature": "ring-yolk-seal"
+    },
+    {
+      "id": "world-lahpet",
+      "title": {
+        "de": "Lahpet Thoke – burmesischer Teeblattsalat",
+        "en": "Burmese Fermented Tea Leaf Salad"
+      },
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 15,
+      "totalMinutes": 35,
+      "difficulty": "easy",
+      "ingredients": [
+        {
+          "ingredientId": "tea-leaves",
+          "amount": 60,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "cabbage",
+          "amount": 400,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "tomato",
+          "amount": 300,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "chickpea",
+          "amount": 240,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "peanut",
+          "amount": 70,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "garlic",
+          "amount": 5,
+          "unit": { "de": "Zehen", "en": "cloves" }
+        },
+        {
+          "ingredientId": "sesame",
+          "amount": 2,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "neutral-oil",
+          "amount": 3,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "amount": 1,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "lime",
+          "amount": 2,
+          "unit": { "de": "Stück", "en": "pieces" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Gekochte Kichererbsen abtropfen lassen und gründlich trocknen. Mit zwei Löffeln Öl 12 Minuten knusprig braten und aus der Pfanne nehmen.",
+          "en": "Drain cooked chickpeas and pat very dry. Fry in two spoonfuls of oil for 12 minutes until crisp and lift out."
+        },
+        {
+          "de": "Knoblauch in dünnen Scheiben im übrigen Öl hellgold braten. Herausheben und das abgekühlte Knoblauchöl mit verzehrfertigen fermentierten Teeblättern, Sojasauce und Limettensaft verrühren.",
+          "en": "Lightly brown thin garlic slices in the remaining oil. Remove and mix the cooled garlic oil with ready-to-eat fermented tea leaves, soy sauce and lime juice."
+        },
+        {
+          "de": "Kohl fein hobeln, Tomaten würfeln und beides mit dem Teedressing vermengen. Erdnüsse und Sesam kurz anrösten. Erst beim Servieren mit Knoblauchchips und Kichererbsen unterheben.",
+          "en": "Shred cabbage, dice tomatoes and mix both with the tea dressing. Toast peanuts and sesame briefly. Fold them in with garlic chips and chickpeas just before serving."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-vegan",
+        "cuisine-southeast-asian",
+        "time-30-45",
+        "difficulty-easy",
+        "method-salad"
+      ],
+      "baseRecipeId": "world-lahpet",
+      "visualKind": "salad",
+      "techniqueSignature": "dress-tea-crunch"
+    },
+    {
+      "id": "world-dahi-vada",
+      "title": {
+        "de": "Dahi Vada – Linsenbällchen in Joghurt mit zwei Chutneys",
+        "en": "Lentil Fritters in Yogurt with Tamarind and Coriander Chutneys"
+      },
+      "servings": 4,
+      "prepMinutes": 35,
+      "cookMinutes": 35,
+      "totalMinutes": 70,
+      "difficulty": "hard",
+      "ingredients": [
+        {
+          "ingredientId": "urad",
+          "amount": 250,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "yogurt",
+          "amount": 650,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "ginger",
+          "amount": 20,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "cumin",
+          "amount": 2,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "salt",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "neutral-oil",
+          "amount": 750,
+          "unit": { "de": "ml", "en": "ml" }
+        },
+        {
+          "ingredientId": "tamarind",
+          "amount": 2,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "sugar",
+          "amount": 2,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "cilantro",
+          "amount": 50,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "lime",
+          "amount": 1,
+          "unit": { "de": "Stück", "en": "piece" }
+        },
+        {
+          "ingredientId": "chili",
+          "amount": 1,
+          "unit": { "de": "Stück", "en": "piece" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Am Vorabend zusätzlich 8 Stunden zum Einweichen einplanen: Urdbohnen in reichlich Wasser kalt stellen. Abgießen, mit Ingwer, Salz und etwa 80 ml Wasser fein pürieren und 3 Minuten luftig schlagen.",
+          "en": "Allow an extra 8 hours overnight to soak the black gram in plenty of water in the fridge. Drain, blend with ginger, salt and about 80 ml of water and whip for 3 minutes until airy."
+        },
+        {
+          "de": "Einen hohen Topf höchstens zu einem Drittel mit Öl füllen. Kleine Teignocken portionsweise bei 170 °C etwa 6 Minuten goldbraun und innen gar frittieren. Gut abtropfen lassen.",
+          "en": "Fill a deep pot no more than a third with oil. Fry small spoonfuls in batches at 170°C for about 6 minutes until golden and cooked through. Drain well."
+        },
+        {
+          "de": "Abseits des Öls die Bällchen 12 Minuten in lauwarmes Wasser legen und behutsam ausdrücken. Tamarinde mit Zucker und 80 ml Wasser 5 Minuten einkochen. Koriander mit Chili und Limettensaft pürieren.",
+          "en": "Away from the hot oil, soak fritters in lukewarm water for 12 minutes and squeeze gently. Simmer tamarind with sugar and 80 ml water for 5 minutes. Blend cilantro with chilli and lime juice."
+        },
+        {
+          "de": "Joghurt glatt rühren, die Bällchen darin einbetten und beide Chutneys darüberträufeln. Mit trocken geröstetem Kreuzkümmel bestreuen.",
+          "en": "Whisk yogurt until smooth, nestle the fritters in it and drizzle with both chutneys. Finish with dry-toasted cumin."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-vegetarian",
+        "cuisine-indian",
+        "time-over-45",
+        "difficulty-hard",
+        "method-pot"
+      ],
+      "baseRecipeId": "world-dahi-vada",
+      "visualKind": "pot",
+      "techniqueSignature": "whip-fry-rehydrate"
+    },
+    {
+      "id": "world-dotorimuk",
+      "title": {
+        "de": "Dotorimuk Muchim – Eichelgelee mit Gurke und Sesam",
+        "en": "Korean Acorn Jelly Salad with Cucumber and Sesame"
+      },
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "totalMinutes": 40,
+      "difficulty": "medium",
+      "ingredients": [
+        {
+          "ingredientId": "acorn-starch",
+          "amount": 90,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "water",
+          "amount": 720,
+          "unit": { "de": "ml", "en": "ml" }
+        },
+        {
+          "ingredientId": "sesame-oil",
+          "amount": 2,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "amount": 3,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "gochugaru",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "sesame",
+          "amount": 2,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "cucumber",
+          "amount": 1,
+          "unit": { "de": "Stück", "en": "piece" }
+        },
+        {
+          "ingredientId": "carrot",
+          "amount": 150,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "lettuce",
+          "amount": 1,
+          "unit": { "de": "Stück", "en": "piece" }
+        },
+        {
+          "ingredientId": "scallion",
+          "amount": 3,
+          "unit": { "de": "Stück", "en": "pieces" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Zusätzlich 5 Stunden zum Abkühlen und Festwerden einplanen. Gekaufte Eichelstärke für Lebensmittel mit kaltem Wasser glatt verquirlen. Unter Rühren erhitzen, bis die Masse dick wird.",
+          "en": "Allow 5 additional hours for cooling and setting. Whisk commercial food-grade acorn starch with cold water until smooth. Heat while stirring until thick."
+        },
+        {
+          "de": "Einen Löffel Sesamöl einrühren und die Masse bei kleiner Hitze 10 Minuten weiterrühren. In eine flache Form streichen, eine Stunde abkühlen lassen und mindestens 4 Stunden kühl stellen.",
+          "en": "Stir in a spoonful of sesame oil and cook on low for 10 minutes, stirring constantly. Spread in a shallow dish, cool for one hour and refrigerate for at least 4 hours."
+        },
+        {
+          "de": "Gelee stürzen und in Scheiben schneiden. Auf Salat, Gurkenscheiben und Karottenstiften verteilen. Sojasauce mit restlichem Öl, Chiliflocken, Sesam und Frühlingszwiebelringen mischen und darüberlöffeln.",
+          "en": "Turn out the jelly and slice. Arrange on lettuce, sliced cucumber and carrot sticks. Combine soy, remaining oil, chilli flakes, sesame and spring onion rings and spoon over the jelly."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-vegan",
+        "cuisine-east-asian",
+        "time-30-45",
+        "difficulty-medium",
+        "method-salad"
+      ],
+      "baseRecipeId": "world-dotorimuk",
+      "visualKind": "salad",
+      "techniqueSignature": "whisk-gel-chill"
+    },
+    {
+      "id": "world-rfissa",
+      "title": {
+        "de": "Rfissa – Hähnchen mit Linsen auf gedämpften Msemen-Streifen",
+        "en": "Moroccan Chicken and Lentils over Shredded Msemen"
+      },
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 75,
+      "totalMinutes": 100,
+      "difficulty": "medium",
+      "ingredients": [
+        {
+          "ingredientId": "chicken-thigh",
+          "amount": 900,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "lentil",
+          "amount": 180,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "msemen",
+          "amount": 500,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "onion",
+          "amount": 3,
+          "unit": { "de": "Stück", "en": "pieces" }
+        },
+        {
+          "ingredientId": "fenugreek",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "ginger",
+          "amount": 25,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "saffron",
+          "amount": 0.1,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "turmeric",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        },
+        {
+          "ingredientId": "olive-oil",
+          "amount": 3,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "cilantro",
+          "amount": 30,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "water",
+          "amount": 1300,
+          "unit": { "de": "ml", "en": "ml" }
+        },
+        {
+          "ingredientId": "salt",
+          "amount": 2,
+          "unit": { "de": "TL", "en": "tsp" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Bockshornkleesamen vorab 6 Stunden in Wasser einweichen und abgießen. Keulen im Öl anbräunen, mit Zwiebelstreifen, geriebenem Ingwer, Safran, Kurkuma und Salz 10 Minuten dünsten.",
+          "en": "Soak fenugreek seeds in water for 6 hours beforehand and drain. Brown thighs in oil and cook for 10 minutes with sliced onions, grated ginger, saffron, turmeric and salt."
+        },
+        {
+          "de": "Wasser und Bockshornklee zugeben und zugedeckt 15 Minuten köcheln. Abgespülte braune Linsen einstreuen und 35–40 Minuten weich schmoren. Bei Bedarf heißes Wasser ergänzen, damit viel Sud bleibt. Vollständig durchgaren: An der dicksten Stelle mindestens 70 °C für 2 Minuten halten und mit einem Thermometer prüfen.",
+          "en": "Add water and fenugreek and simmer covered for 15 minutes. Stir in rinsed brown lentils and braise for 35–40 minutes until tender. Top up with hot water to keep plenty of broth. Cook through: check with a thermometer that the thickest part stays at or above 70°C for 2 minutes."
+        },
+        {
+          "de": "Gebackene Msemen in Streifen reißen und über dem Topf 10 Minuten dämpfen. Auf einer Platte ausbreiten, mit Sud tränken und Huhn und Linsen darauf verteilen. Mit Koriander bestreuen.",
+          "en": "Tear cooked msemen into strips and steam above the pot for 10 minutes. Spread on a platter, soak with broth and pile the chicken and lentils on top. Finish with cilantro."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-omnivore",
+        "cuisine-african",
+        "time-over-45",
+        "difficulty-medium",
+        "method-stew"
+      ],
+      "baseRecipeId": "world-rfissa",
+      "visualKind": "stew",
+      "techniqueSignature": "steam-shred-soak"
+    },
+    {
+      "id": "world-gumbo",
+      "title": {
+        "de": "Puten-Gumbo mit Okra und Räucherwurst",
+        "en": "Turkey Gumbo with Okra and Smoked Sausage"
+      },
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 85,
+      "totalMinutes": 110,
+      "difficulty": "hard",
+      "ingredients": [
+        {
+          "ingredientId": "turkey-breast",
+          "amount": 350,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "smoked-sausage",
+          "amount": 180,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "shrimp",
+          "amount": 200,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "okra",
+          "amount": 300,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "flour",
+          "amount": 55,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "neutral-oil",
+          "amount": 65,
+          "unit": { "de": "ml", "en": "ml" }
+        },
+        {
+          "ingredientId": "onion",
+          "amount": 1,
+          "unit": { "de": "Stück", "en": "piece" }
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "amount": 180,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "celery",
+          "amount": 150,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "garlic",
+          "amount": 3,
+          "unit": { "de": "Zehen", "en": "cloves" }
+        },
+        {
+          "ingredientId": "vegetable-broth",
+          "amount": 1300,
+          "unit": { "de": "ml", "en": "ml" }
+        },
+        {
+          "ingredientId": "rice",
+          "amount": 240,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "thyme",
+          "amount": 1,
+          "unit": { "de": "TL", "en": "tsp" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Wurst in Scheiben und Pute in kleine Würfel schneiden. Wurst in einem schweren Topf anbraten und herausnehmen. Öl und Mehl bei mittlerer Hitze unter ständigem Rühren 15–20 Minuten haselnussbraun rösten.",
+          "en": "Slice the sausage and dice turkey small. Brown sausage in a heavy pot and remove. Cook oil and flour over medium heat for 15–20 minutes, stirring constantly until deep hazelnut brown."
+        },
+        {
+          "de": "Zwiebel, Paprika und Sellerie würfeln und vorsichtig in die Mehlschwitze rühren. Knoblauch und Thymian zugeben, Brühe nach und nach einrühren und Wurst und Okrascheiben darin 30 Minuten köcheln.",
+          "en": "Dice onion, pepper and celery and carefully stir into the roux. Add garlic and thyme, whisk in broth gradually and simmer sausage and sliced okra in it for 30 minutes."
+        },
+        {
+          "de": "Putenwürfel 15 Minuten mitköcheln, geschälte rohe Garnelen die letzten 6 Minuten zugeben. Währenddessen Reis separat nach Packung kochen. Vollständig durchgaren: An der dicksten Stelle mindestens 70 °C für 2 Minuten halten und mit einem Thermometer prüfen.",
+          "en": "Simmer turkey cubes in the pot for 15 minutes, adding peeled raw shrimp for the last 6 minutes. Meanwhile cook the rice separately as directed. Cook through: check with a thermometer that the thickest part stays at or above 70°C for 2 minutes."
+        },
+        {
+          "de": "Garnelen auf festes, undurchsichtiges Fleisch prüfen. Reis in tiefe Teller geben und das sämige Gumbo ringsum schöpfen.",
+          "en": "Check that the shrimp are firm and opaque. Mound rice in deep bowls and ladle the thick gumbo around it."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-omnivore",
+        "cuisine-american",
+        "time-over-45",
+        "difficulty-hard",
+        "method-stew"
+      ],
+      "baseRecipeId": "world-gumbo",
+      "visualKind": "stew",
+      "techniqueSignature": "dark-roux-okra"
+    },
+    {
+      "id": "world-bo-la-lot",
+      "title": {
+        "de": "Bò Lá Lốt – gegrilltes Rinderhack in wilden Betelblättern",
+        "en": "Grilled Beef in Wild Betel Leaves"
+      },
+      "servings": 4,
+      "prepMinutes": 40,
+      "cookMinutes": 18,
+      "totalMinutes": 58,
+      "difficulty": "medium",
+      "ingredients": [
+        {
+          "ingredientId": "beef-mince",
+          "amount": 600,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "wild-betel",
+          "amount": 28,
+          "unit": { "de": "Blätter", "en": "leaves" }
+        },
+        {
+          "ingredientId": "shallot",
+          "amount": 3,
+          "unit": { "de": "Stück", "en": "pieces" }
+        },
+        {
+          "ingredientId": "lemongrass",
+          "amount": 2,
+          "unit": { "de": "Stangen", "en": "stalks" }
+        },
+        {
+          "ingredientId": "oyster-sauce",
+          "amount": 2,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "scallion",
+          "amount": 4,
+          "unit": { "de": "Stück", "en": "pieces" }
+        },
+        {
+          "ingredientId": "neutral-oil",
+          "amount": 3,
+          "unit": { "de": "EL", "en": "tbsp" }
+        },
+        {
+          "ingredientId": "peanut",
+          "amount": 80,
+          "unit": { "de": "g", "en": "g" }
+        },
+        {
+          "ingredientId": "rice-noodles",
+          "amount": 240,
+          "unit": { "de": "g", "en": "g" }
+        }
+      ],
+      "steps": [
+        {
+          "de": "Wilde Betelblätter waschen und trocknen. Vier Blätter mit Schalotten und den zarten Kernen des Zitronengrases fein hacken. Mit Hack und Austernsauce verkneten und 20 Minuten kühlen.",
+          "en": "Wash and dry the wild betel leaves. Finely mince four leaves, shallots and the tender lemongrass cores. Mix with beef and oyster sauce and chill for 20 minutes."
+        },
+        {
+          "de": "Die übrigen Blätter mit der glänzenden Seite nach unten auslegen. Jeweils eine schmale Rolle Fleisch darauflegen, straff einwickeln und mit der Naht auf Spieße stecken.",
+          "en": "Arrange the remaining leaves glossy side down. Place a slim log of beef on each one, roll tightly and thread skewers through the seams."
+        },
+        {
+          "de": "In einer leicht geölten Grillpfanne bei mittlerer Hitze 12–15 Minuten braten, dabei regelmäßig wenden. Reisnudeln nach Packungsangabe garen und abtropfen lassen. Vollständig durchgaren: An der dicksten Stelle mindestens 70 °C für 2 Minuten halten und mit einem Thermometer prüfen.",
+          "en": "Cook in a lightly oiled grill pan over medium heat for 12–15 minutes, turning frequently. Cook rice noodles as directed and drain. Cook through: check with a thermometer that the thickest part stays at or above 70°C for 2 minutes."
+        },
+        {
+          "de": "Frühlingszwiebeln in Ringe schneiden und im übrigen Öl kurz erhitzen. Röllchen auf den Nudeln anrichten, mit dem Zwiebelöl und gerösteten, gehackten Erdnüssen vollenden.",
+          "en": "Slice the spring onions and briefly heat them in the remaining oil. Arrange rolls over noodles and top with the scallion oil and chopped toasted peanuts."
+        }
+      ],
+      "facetOptionIds": [
+        "meal-lunch",
+        "diet-omnivore",
+        "cuisine-southeast-asian",
+        "time-over-45",
+        "difficulty-medium",
+        "method-pan"
+      ],
+      "baseRecipeId": "world-bo-la-lot",
+      "visualKind": "pan",
+      "techniqueSignature": "roll-skewer-grill"
     }
   ]
 }
