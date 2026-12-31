@@ -2,6 +2,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { format } from "prettier";
+import { worldDishes } from "./world-kitchen.mjs";
+import { worldIngredients } from "./world-ingredients.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = resolve(projectRoot, "src/data/generated/catalog.json");
@@ -79,7 +81,13 @@ const ingredients = [
   ingredient("meat", "Fleisch", "meat"),
   ingredient("chicken", "Hähnchen", "chicken", {
     parentId: "meat",
-    deAliases: ["Huhn", "Hähnchenfleisch"],
+    deAliases: [
+      "Huhn",
+      "Hähnchenfleisch",
+      "Hühnchen",
+      "Huehnchen",
+      "Haehnchen",
+    ],
   }),
   ingredient("turkey", "Pute", "turkey", {
     parentId: "meat",
@@ -91,7 +99,7 @@ const ingredients = [
   }),
   ingredient("pork", "Schweinefleisch", "pork", {
     parentId: "meat",
-    deAliases: ["Schwein"],
+    deAliases: ["Schwein", "Schweine"],
   }),
   ingredient("seafood", "Fisch und Meeresfrüchte", "fish and seafood", {
     deAliases: ["Fisch"],
@@ -376,6 +384,7 @@ const ingredients = [
     deAliases: ["Kokosflocken"],
     enAliases: ["coconut flakes"],
   }),
+  ...worldIngredients.map((args) => ingredient(...args)),
 ];
 
 const facetGroups = [
@@ -489,26 +498,8 @@ const uniqueIngredients = (items) => [
   ...new Map(items.map((item) => [item.ingredientId, item])).values(),
 ];
 
-const animalIds = new Set([
-  "chicken",
-  "turkey",
-  "beef",
-  "pork",
-  "salmon",
-  "cod",
-  "tuna",
-  "shrimp",
-]);
 const vegetarianIds = new Set([
-  "cheddar",
-  "gouda",
-  "feta",
-  "mozzarella",
-  "parmesan",
-  "yogurt",
-  "cream",
-  "milk",
-  "butter",
+  "dairy",
   "egg",
   "dark-chocolate",
   "honey",
@@ -516,8 +507,16 @@ const vegetarianIds = new Set([
 ]);
 
 function dietFacet(ids) {
-  if (ids.some((id) => animalIds.has(id))) return "diet-omnivore";
-  if (ids.some((id) => vegetarianIds.has(id))) return "diet-vegetarian";
+  const families = new Set();
+  for (let id of ids) {
+    while (id && !families.has(id)) {
+      families.add(id);
+      id = ingredientById.get(id)?.parentId;
+    }
+  }
+  if (families.has("meat") || families.has("seafood")) return "diet-omnivore";
+  if ([...families].some((id) => vegetarianIds.has(id)))
+    return "diet-vegetarian";
   return "diet-vegan";
 }
 
@@ -2162,8 +2161,29 @@ for (const recipe of recipes) {
   }
 }
 
+// Do not pass standalone dishes through the variation generator.
+for (const dish of worldDishes) {
+  const steps = dish.steps.map(([de, en], index) => {
+    if (dish.cookThroughStep !== index + 1) return text(de, en);
+    return text(
+      `${de} Vollständig durchgaren: An der dicksten Stelle mindestens 70 °C für 2 Minuten halten und mit einem Thermometer prüfen.`,
+      `${en} Cook through: check with a thermometer that the thickest part stays at or above 70°C for 2 minutes.`,
+    );
+  });
+  const ingredientLines = dish.ingredients.map((args) => amount(...args));
+  if (uniqueIngredients(ingredientLines).length !== ingredientLines.length) {
+    throw new Error(`Duplicate ingredient in ${dish.id}`);
+  }
+  recipes.push({
+    ...createRecipe({ ...dish, ingredientLines, steps, meal: "meal-lunch" }),
+    baseRecipeId: dish.id,
+    visualKind: dish.visualKind,
+    techniqueSignature: dish.techniqueSignature,
+  });
+}
+
 const catalog = {
-  version: 3,
+  version: 4,
   ingredients,
   facets: facetGroups,
   recipes,

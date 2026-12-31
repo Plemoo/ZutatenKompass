@@ -95,6 +95,29 @@ for (const group of catalog.facets) {
   }
 }
 
+const criticalProteinIds = new Set([
+  "chicken",
+  "turkey",
+  "pork",
+  "salmon",
+  "cod",
+  "tuna",
+  "shrimp",
+]);
+const parentById = new Map(
+  catalog.ingredients.map(({ id, parentId }) => [id, parentId]),
+);
+function needsCookingCheck(id) {
+  // Canned tuna is ready to eat; the other new cuts are raw.
+  if (id === "canned-tuna") return false;
+  const visited = new Set();
+  while (id && !visited.has(id)) {
+    if (criticalProteinIds.has(id)) return true;
+    visited.add(id);
+    id = parentById.get(id);
+  }
+  return false;
+}
 const recipeIds = catalog.recipes.map((recipe) => recipe.id);
 for (const id of findDuplicates(recipeIds))
   errors.push(`duplicate recipe id: ${id}`);
@@ -269,23 +292,14 @@ for (const recipe of catalog.recipes) {
     }
   }
 
-  const criticalProteinIds = new Set([
-    "chicken",
-    "turkey",
-    "pork",
-    "salmon",
-    "cod",
-    "tuna",
-    "shrimp",
-  ]);
   const containsCriticalProtein = recipe.ingredients.some(({ ingredientId }) =>
-    criticalProteinIds.has(ingredientId),
+    needsCookingCheck(ingredientId),
   );
   if (containsCriticalProtein) {
     const instructionsDe = recipe.steps.map(({ de }) => de).join(" ");
     const instructionsEn = recipe.steps.map(({ en }) => en).join(" ");
     if (
-      !/vollst?ndig (?:durch)?garen|durchgehend hei?|nicht mehr rosa|opak/i.test(
+      !/vollständig (?:durch)?garen|durchgehend hei?|nicht mehr rosa|opak/i.test(
         instructionsDe,
       ) ||
       !/cook(?:ed)?(?: [a-z]+){0,3} through|hot and opaque|no longer (?:be )?pink/i.test(
