@@ -2183,7 +2183,7 @@ for (const dish of worldDishes) {
 }
 
 const catalog = {
-  version: 4,
+  version: 5,
   ingredients,
   facets: facetGroups,
   recipes,

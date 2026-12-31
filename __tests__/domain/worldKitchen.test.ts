@@ -16,8 +16,22 @@ function search(
     })
     .matches.map(({ recipe }) => recipe.id);
 }
-it("adds at least 100 standalone dishes, not variants or renamed ingredient lists", () => {
-  expect(additions.length).toBeGreaterThanOrEqual(100);
+it("keeps the December discoveries searchable by their defining ingredients", () => {
+  expect(search(["turkey", "masa-harina"])).toContain("world-tamales");
+  expect(search(["chicken", "milk"])).toContain("world-shkmeruli");
+  expect(search(["beef", "rice"])).toContain("world-fen-zheng-niu-rou");
+  expect(search(["egg", "ricotta"])).toContain("world-raviolo");
+  expect(search(["peanut", "cabbage"])).toContain("world-lahpet");
+  expect(search(["legume", "yogurt"])).toContain("world-dahi-vada");
+  expect(search(["cucumber", "acorn-starch"])).toContain("world-dotorimuk");
+  expect(search(["chicken", "lentil"])).toContain("world-rfissa");
+  expect(search(["turkey", "seafood", "pork"])).toContain("world-gumbo");
+  expect(search(["turkey"], ["seafood"])).not.toContain("world-gumbo");
+  expect(search(["beef", "wild-betel"])).toContain("world-bo-la-lot");
+});
+
+it("adds at least 110 standalone dishes, not variants or renamed ingredient lists", () => {
+  expect(additions.length).toBeGreaterThanOrEqual(110);
   const key = (r: (typeof additions)[number]) =>
     r.ingredients
       .map((i) => i.ingredientId)
